@@ -159,8 +159,8 @@ form.addEventListener('submit', event => {
   const brief = [
     '行，整！｜项目合作需求', '',
     `称呼 / 团队：${value('name')}`, `需要的帮助：${value('service')}`,
-    `产品与目标用户：${value('product')}`, `演示入口：${value('demo') || '暂未提供'}`,
-    `希望上线时间：${value('timeline') || '待沟通'}`, `目前最担心的问题：${value('concern')}`,
+    `项目与目标受众：${value('product')}`, `演示入口：${value('demo') || '暂未提供'}`,
+    `希望交付时间：${value('timeline') || '待沟通'}`, `已有材料与待解决问题：${value('concern')}`,
     `联系我的方式：${value('contact')}`, `预算范围：${value('budget')}`, '',
     '希望先沟通项目范围、交付内容与报价。'
   ].join('\n');
