@@ -78,20 +78,45 @@ const menuButton = document.querySelector('.menu-toggle');
 const nav = document.querySelector('#main-nav');
 function closeMenu() {
   menuButton.setAttribute('aria-expanded', 'false');
-  menuButton.setAttribute('aria-label', '打开导航');
+  menuButton.setAttribute('aria-label', '打开页面目录');
   nav.classList.remove('is-open');
 }
 menuButton.addEventListener('click', () => {
   const open = menuButton.getAttribute('aria-expanded') !== 'true';
   menuButton.setAttribute('aria-expanded', String(open));
-  menuButton.setAttribute('aria-label', open ? '关闭导航' : '打开导航');
+  menuButton.setAttribute('aria-label', open ? '关闭页面目录' : '打开页面目录');
   nav.classList.toggle('is-open', open);
 });
 nav.addEventListener('click', event => { if (event.target.closest('a')) closeMenu(); });
 document.addEventListener('keydown', event => {
   if (event.key === 'Escape' && menuButton.getAttribute('aria-expanded') === 'true') { closeMenu(); menuButton.focus(); }
 });
-window.matchMedia('(min-width: 651px)').addEventListener('change', event => { if (event.matches) closeMenu(); });
+window.matchMedia('(min-width: 1024px)').addEventListener('change', event => { if (event.matches) closeMenu(); });
+
+const pageLinks = [...nav.querySelectorAll('.rail-link')];
+const pageSections = pageLinks.map(link => document.querySelector(link.getAttribute('href')));
+let sectionFrame = null;
+function updateCurrentSection() {
+  sectionFrame = null;
+  const readingLine = Math.min(160, window.innerHeight * .25);
+  let current = pageSections[0];
+  for (const section of pageSections) {
+    if (section.getBoundingClientRect().top <= readingLine) current = section;
+  }
+  if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 8) current = pageSections.at(-1);
+  pageLinks.forEach(link => {
+    if (link.hash === `#${current.id}`) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+  });
+}
+function scheduleSectionUpdate() {
+  if (sectionFrame === null) sectionFrame = requestAnimationFrame(updateCurrentSection);
+}
+window.addEventListener('scroll', scheduleSectionUpdate, { passive: true });
+window.addEventListener('resize', scheduleSectionUpdate);
+window.addEventListener('pageshow', scheduleSectionUpdate);
+window.addEventListener('load', scheduleSectionUpdate);
+scheduleSectionUpdate();
 
 const tabs = [...document.querySelectorAll('[data-scenario]')];
 tabs.forEach((tab, index) => {

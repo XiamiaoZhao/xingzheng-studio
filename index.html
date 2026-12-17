@@ -12,23 +12,31 @@
   <title>行，整！｜AI 产品验收与用户验证</title>
   <link rel="icon" href="assets/logo.jpg" type="image/jpeg">
   <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="team.css?v=20261217-1">
-  <script src="app.js" defer></script>
+  <link rel="stylesheet" href="team.css?v=20261217-2">
+  <link rel="stylesheet" href="layout.css?v=20261217-2">
+  <script src="app.js?v=20261217-2" defer></script>
 </head>
-<body>
+<body class="studio-page">
   <a class="skip-link" href="#main">跳到正文</a>
-  <header class="site-header">
+  <header class="site-header site-rail">
     <div class="nav-shell">
-      <a class="brand" href="#" aria-label="行，整！首页"><img src="assets/logo.jpg" width="44" height="44" alt=""><span>行，整！<small>AI PRODUCT STUDIO</small></span></a>
-      <button class="menu-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="打开导航"><span></span><span></span></button>
-      <nav id="main-nav" aria-label="主导航">
-        <a href="#services">服务方案</a><a href="#deliverables">交付样例</a><a href="#team">认识团队</a><a href="#process">合作流程</a>
-        <a class="button button-small button-yellow nav-cta" href="#contact">聊聊你的项目</a>
+      <a class="brand" href="#overview" aria-label="行，整！首页"><img src="assets/logo.jpg" width="44" height="44" alt=""><span>行，整！<small>AI PRODUCT STUDIO</small></span></a>
+      <button class="menu-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="打开页面目录"><span class="menu-label">目录</span><span class="menu-lines" aria-hidden="true"><i></i><i></i></span></button>
+      <nav id="main-nav" aria-label="页面目录">
+        <p class="rail-title">页面目录 <span>EXPLORE</span></p>
+        <a class="rail-link" href="#overview" aria-current="location"><span class="rail-number" aria-hidden="true">01</span>首页概览</a>
+        <a class="rail-link" href="#services"><span class="rail-number" aria-hidden="true">02</span>服务方案</a>
+        <a class="rail-link" href="#deliverables"><span class="rail-number" aria-hidden="true">03</span>交付样例</a>
+        <a class="rail-link" href="#team"><span class="rail-number" aria-hidden="true">04</span>团队介绍</a>
+        <a class="rail-link" href="#process"><span class="rail-number" aria-hidden="true">05</span>合作流程</a>
+        <a class="rail-link" href="#faq"><span class="rail-number" aria-hidden="true">06</span>常见问题</a>
+        <a class="rail-link" href="#contact"><span class="rail-number" aria-hidden="true">07</span>开始合作</a>
+        <div class="rail-bottom"><a class="button button-yellow" href="#contact">聊聊你的项目</a><p>把想法做出来。<br>把产品整明白。</p></div>
       </nav>
     </div>
   </header>
   <main id="main">
-    <section class="hero section-shell">
+    <section class="hero section-shell" id="overview" data-page-section>
       <div class="hero-copy">
         <p class="eyebrow"><span class="tiny-mark"></span> AI 产品验收与用户验证</p>
         <h1>做出来了。<br>上线前，<br><span class="highlight-word">整明白<span class="punctuation">！</span></span></h1>
@@ -59,7 +67,7 @@
     </section>
     <div class="principles"><div class="section-shell"><p><span aria-hidden="true">＋</span> 范围先约定</p><p><span aria-hidden="true">＋</span> 问题可复现</p><p><span aria-hidden="true">＋</span> 建议能执行</p><p><span aria-hidden="true">＋</span> 修复有复测</p></div></div>
 
-    <section class="section-shell services section-space" id="services">
+    <section class="section-shell services section-space" id="services" data-page-section>
       <div class="section-heading"><div><p class="eyebrow">WHAT WE DO / 服务方案</p><h2>卡在哪一步，<br>就从哪里开始。</h2></div><p class="section-intro">已有可运行版本，准备上线、交付或收费？<br>从一次范围明确的合作开始。</p></div>
       <div class="service-grid">
         <article class="service-card"><div class="service-icon" aria-hidden="true">⌕</div><p class="service-kicker">先把问题看清楚</p><h3>快速诊断</h3><p class="service-description">不知道哪里不对，也不确定是否需要完整测试。</p><div class="price"><span>¥</span>699<small>起 / 次</small></div><p class="time-note">资料齐全后，参考 2 个工作日</p><ul><li>约定 1 条核心流程</li><li>体验录屏与主要问题</li><li>后续验证范围建议</li></ul><a class="button button-outline" href="#contact" data-service="快速诊断">聊聊诊断需求</a></article>
@@ -70,7 +78,7 @@
       <div class="repair-note"><div><span class="mini-cross" aria-hidden="true">＋</span><strong>需要一起修？也可以。</strong></div><p>诊断后，我们可以进一步评估 AI 应用、自动化工具与系统修复开发，按明确范围单独报价。</p><a href="#contact" data-service="诊断与修复开发">说明你的情况</a></div>
     </section>
 
-    <section class="deliverables dark-section section-space" id="deliverables">
+    <section class="deliverables dark-section section-space" id="deliverables" data-page-section>
       <div class="section-shell">
         <div class="section-heading"><div><p class="eyebrow">THE DELIVERABLE / 交付样例</p><h2>问题要有证据。<br>下一步要能执行。</h2></div><p class="section-intro">交付一份能拿去改的清单：<br>哪里出了问题、如何复现、为什么先修它。</p></div>
         <div class="report-layout">
@@ -80,26 +88,12 @@
       </div>
     </section>
 
-    <section class="section-shell section-space team-section" id="team" aria-labelledby="team-title">
-      <div class="section-heading"><div><p class="eyebrow">MEET THE TEAM / 团队成员目录</p><h2 id="team-title">七位伙伴，<br>把各自擅长的事做好。</h2></div><p class="section-intro">从需求、设计到研发与验证，<br>根据项目需要组合协作能力。</p></div>
-      <div class="team-directory">
-        <aside class="team-index" aria-label="团队成员索引">
-          <div class="team-index-heading"><span>成员目录</span><span class="mono">07 MEMBERS</span></div>
-          <nav aria-label="按姓名浏览成员"><ol>
-            <li><a href="#member-acai"><span class="team-index-number">01</span><span>阿菜</span><span class="team-index-arrow" aria-hidden="true">↗</span></a></li>
-            <li><a href="#member-wentao"><span class="team-index-number">02</span><span>赵文韬</span><span class="team-index-arrow" aria-hidden="true">↗</span></a></li>
-            <li><a href="#member-kingsley"><span class="team-index-number">03</span><span>Kingsley Li</span><span class="team-index-arrow" aria-hidden="true">↗</span></a></li>
-            <li><a href="#member-wenxin"><span class="team-index-number">04</span><span>梁文馨</span><span class="team-index-arrow" aria-hidden="true">↗</span></a></li>
-            <li><a href="#member-xiamiao"><span class="team-index-number">05</span><span>赵夏淼</span><span class="team-index-arrow" aria-hidden="true">↗</span></a></li>
-            <li><a href="#member-max"><span class="team-index-number">06</span><span>Max 小龙</span><span class="team-index-arrow" aria-hidden="true">↗</span></a></li>
-            <li><a href="#member-zunzun"><span class="team-index-number">07</span><span>zunzun</span><span class="team-index-arrow" aria-hidden="true">↗</span></a></li>
-          </ol></nav>
-          <p class="team-index-note">不同专长，共同交付。<br>点击姓名，认识每一位伙伴。</p>
-        </aside>
+    <section class="section-shell section-space team-section" id="team" data-page-section aria-labelledby="team-title">
+      <div class="section-heading"><div><p class="eyebrow">MEET THE TEAM / 我们的团队</p><h2 id="team-title">七位伙伴，<br>把各自擅长的事做好。</h2></div><p class="section-intro">从需求、设计到研发与验证，<br>根据项目需要组合协作能力。</p></div>
         <ol class="team-list" aria-label="全部团队成员">
           <li>
             <article class="member-card" id="member-acai" aria-labelledby="member-acai-name">
-              <div class="member-card-photo"><div class="portrait "><img src="assets/acai.jpg" alt="阿菜的黑白眼镜卡通头像" width="400" height="400" loading="lazy"></div></div>
+              <div class="member-card-photo"><div class="portrait"><img src="assets/acai.jpg" alt="阿菜的黑白眼镜卡通头像" width="400" height="400" loading="lazy"></div></div>
               <div class="member-card-content">
                 <div class="member-card-top"><p class="member-card-discipline">PRODUCT</p><span class="member-card-number" aria-label="成员 1">01 / 07</span></div>
                 <h3 id="member-acai-name">阿菜</h3>
@@ -125,7 +119,7 @@
           </li>
           <li>
             <article class="member-card" id="member-kingsley" aria-labelledby="member-kingsley-name">
-              <div class="member-card-photo"><div class="portrait "><img src="assets/kingsley.jpeg" alt="Kingsley Li 提供的卡通合照" width="1080" height="1080" loading="lazy"></div></div>
+              <div class="member-card-photo"><div class="portrait"><img src="assets/kingsley.jpeg" alt="Kingsley Li 提供的卡通合照" width="1080" height="1080" loading="lazy"></div></div>
               <div class="member-card-content">
                 <div class="member-card-top"><p class="member-card-discipline">ARCHITECTURE</p><span class="member-card-number" aria-label="成员 3">03 / 07</span></div>
                 <h3 id="member-kingsley-name">Kingsley Li</h3>
@@ -138,7 +132,7 @@
           </li>
           <li>
             <article class="member-card" id="member-wenxin" aria-labelledby="member-wenxin-name">
-              <div class="member-card-photo"><div class="portrait "><img src="assets/wenxin.png" alt="梁文馨的卷发卡通头像" width="1254" height="1254" loading="lazy"></div></div>
+              <div class="member-card-photo"><div class="portrait"><img src="assets/wenxin.png" alt="梁文馨的卷发卡通头像" width="1254" height="1254" loading="lazy"></div></div>
               <div class="member-card-content">
                 <div class="member-card-top"><p class="member-card-discipline">PRODUCT &amp; DESIGN</p><span class="member-card-number" aria-label="成员 4">04 / 07</span></div>
                 <h3 id="member-wenxin-name">梁文馨</h3>
@@ -164,7 +158,7 @@
           </li>
           <li>
             <article class="member-card" id="member-max" aria-labelledby="member-max-name">
-              <div class="member-card-photo"><div class="portrait "><img src="assets/max.png" alt="Max 小龙的 AI 生成卡通形象" width="1024" height="1024" loading="lazy"><span class="avatar-label">AI 生成形象</span></div></div>
+              <div class="member-card-photo"><div class="portrait"><img src="assets/max.png" alt="Max 小龙的 AI 生成卡通形象" width="1024" height="1024" loading="lazy"><span class="avatar-label">AI 生成形象</span></div></div>
               <div class="member-card-content">
                 <div class="member-card-top"><p class="member-card-discipline">OPERATIONS</p><span class="member-card-number" aria-label="成员 6">06 / 07</span></div>
                 <h3 id="member-max-name">Max 小龙</h3>
@@ -177,7 +171,7 @@
           </li>
           <li>
             <article class="member-card" id="member-zunzun" aria-labelledby="member-zunzun-name">
-              <div class="member-card-photo"><div class="portrait "><img src="assets/zunzun.png" alt="zunzun 的 AI 生成卡通形象" width="1254" height="1254" loading="lazy"><span class="avatar-label">AI 生成形象</span></div></div>
+              <div class="member-card-photo"><div class="portrait"><img src="assets/zunzun.png" alt="zunzun 的 AI 生成卡通形象" width="1254" height="1254" loading="lazy"><span class="avatar-label">AI 生成形象</span></div></div>
               <div class="member-card-content">
                 <div class="member-card-top"><p class="member-card-discipline">USER RESEARCH</p><span class="member-card-number" aria-label="成员 7">07 / 07</span></div>
                 <h3 id="member-zunzun-name">zunzun</h3>
@@ -189,16 +183,15 @@
             </article>
           </li>
         </ol>
-      </div>
       <div class="practice-strip"><p class="small-label">成员相关实践</p><div><strong>Distill</strong><span>AI 对话知识提炼扩展 · 已上架</span></div><div><strong>AI 运营助手</strong><span>从 0 到 1 产品实践 · MVP</span></div><div><strong>Deep Court</strong><span>AI 增强篮球回放 · 团队竞赛项目</span></div></div>
       <p class="source-note">以上为成员参与的既有实践，依据成员资料整理，不等同于本团队的客户验收案例。</p>
     </section>
 
-    <section class="process-section section-space" id="process"><div class="section-shell"><div class="section-heading"><div><p class="eyebrow">HOW WE WORK / 合作流程</p><h2>把合作说清楚，<br>再开始做。</h2></div><p class="section-intro">先确定目标与范围，<br>每个阶段都有明确的交付。</p></div><ol class="process-grid"><li><span class="process-dot" aria-hidden="true"></span><h3>聊清项目</h3><p>告诉我们产品做什么、给谁用、目前最担心什么。</p><small>得到：初步适配与范围建议</small></li><li><span class="process-dot" aria-hidden="true"></span><h3>约定范围</h3><p>确认版本、流程、角色与环境，一起定好交付与验收标准。</p><small>得到：范围清单与项目报价</small></li><li><span class="process-dot" aria-hidden="true"></span><h3>验证与交付</h3><p>执行场景测试或用户访谈，整理证据与问题优先级。</p><small>得到：问题清单与行动建议</small></li><li><span class="process-dot" aria-hidden="true"></span><h3>复测与交接</h3><p>在约定范围内复测，记录已修复、仍存在与未验证的事项。</p><small>得到：复测结果与后续检查清单</small></li></ol></div></section>
+    <section class="process-section section-space" id="process" data-page-section><div class="section-shell"><div class="section-heading"><div><p class="eyebrow">HOW WE WORK / 合作流程</p><h2>把合作说清楚，<br>再开始做。</h2></div><p class="section-intro">先确定目标与范围，<br>每个阶段都有明确的交付。</p></div><ol class="process-grid"><li><span class="process-dot" aria-hidden="true"></span><h3>聊清项目</h3><p>告诉我们产品做什么、给谁用、目前最担心什么。</p><small>得到：初步适配与范围建议</small></li><li><span class="process-dot" aria-hidden="true"></span><h3>约定范围</h3><p>确认版本、流程、角色与环境，一起定好交付与验收标准。</p><small>得到：范围清单与项目报价</small></li><li><span class="process-dot" aria-hidden="true"></span><h3>验证与交付</h3><p>执行场景测试或用户访谈，整理证据与问题优先级。</p><small>得到：问题清单与行动建议</small></li><li><span class="process-dot" aria-hidden="true"></span><h3>复测与交接</h3><p>在约定范围内复测，记录已修复、仍存在与未验证的事项。</p><small>得到：复测结果与后续检查清单</small></li></ol></div></section>
 
-    <section class="section-shell faq-section section-space"><div><p class="eyebrow">GOOD QUESTIONS / 常见问题</p><h2>开始之前，<br>你可能想知道。</h2></div><div class="faq-list"><details><summary>只有一个想法，还没有产品，可以合作吗？<span aria-hidden="true">＋</span></summary><p>可以先沟通目标用户与具体场景。上线前验收需要可运行的版本；只有想法时，更适合先明确需求或设计一个小范围验证方案，再评估是否进入开发。</p></details><details><summary>AI 自己也能测试，为什么还需要你们？<span aria-hidden="true">＋</span></summary><p>工具能发现一部分问题。我们会结合真实业务规则设计场景，人工核验、保留证据，并帮助你判断处理顺序。是否值得合作，取决于你当前缺少哪一部分验证能力。</p></details><details><summary>测试发现的问题，包含修复吗？<span aria-hidden="true">＋</span></summary><p>验收套餐包含问题证据、优先级与约定范围的复测。修复开发需要先看项目，再单独确认方案、报价和责任边界。</p></details><details><summary>怎么处理源码、账号和业务数据？<span aria-hidden="true">＋</span></summary><p>先约定访问范围与资料处理方式，优先使用测试环境、测试账号和脱敏样本。初次需求简表中无需提供密码、密钥或真实用户数据；需要源码时另行约定交接方式。</p></details><details><summary>验收通过就保证没有问题吗？<span aria-hidden="true">＋</span></summary><p>验收结论对应约定的版本、范围与测试条件。我们会说明检查结果与未验证事项，不承诺零缺陷、必然盈利或保证通过平台审核。5 人用户验证用于发现问题和修正假设，不用于推算整体市场转化率。</p></details></div></section>
+    <section class="section-shell faq-section section-space" id="faq" data-page-section><div><p class="eyebrow">GOOD QUESTIONS / 常见问题</p><h2>开始之前，<br>你可能想知道。</h2></div><div class="faq-list"><details><summary>只有一个想法，还没有产品，可以合作吗？<span aria-hidden="true">＋</span></summary><p>可以先沟通目标用户与具体场景。上线前验收需要可运行的版本；只有想法时，更适合先明确需求或设计一个小范围验证方案，再评估是否进入开发。</p></details><details><summary>AI 自己也能测试，为什么还需要你们？<span aria-hidden="true">＋</span></summary><p>工具能发现一部分问题。我们会结合真实业务规则设计场景，人工核验、保留证据，并帮助你判断处理顺序。是否值得合作，取决于你当前缺少哪一部分验证能力。</p></details><details><summary>测试发现的问题，包含修复吗？<span aria-hidden="true">＋</span></summary><p>验收套餐包含问题证据、优先级与约定范围的复测。修复开发需要先看项目，再单独确认方案、报价和责任边界。</p></details><details><summary>怎么处理源码、账号和业务数据？<span aria-hidden="true">＋</span></summary><p>先约定访问范围与资料处理方式，优先使用测试环境、测试账号和脱敏样本。初次需求简表中无需提供密码、密钥或真实用户数据；需要源码时另行约定交接方式。</p></details><details><summary>验收通过就保证没有问题吗？<span aria-hidden="true">＋</span></summary><p>验收结论对应约定的版本、范围与测试条件。我们会说明检查结果与未验证事项，不承诺零缺陷、必然盈利或保证通过平台审核。5 人用户验证用于发现问题和修正假设，不用于推算整体市场转化率。</p></details></div></section>
 
-    <section class="contact-section" id="contact"><div class="section-shell contact-layout"><div class="contact-copy"><p class="eyebrow">LET’S MAKE IT WORK / 开始合作</p><h2>你的下一步，<br>我们一起整。</h2><p>一段产品介绍、一个演示入口，<br>加上你最想解决的问题，就可以开始。</p><div id="contact-details" class="contact-details"></div><p class="contact-small">先确认是否适合，再讨论具体合作。</p></div><form id="brief-form" class="brief-form"><div class="form-heading"><h3>说说你的项目</h3><span>约 2 分钟</span></div><div class="form-grid"><label>怎么称呼你<input name="name" autocomplete="name" maxlength="80" placeholder="你的称呼 / 团队名称" required></label><label>希望得到什么帮助<select name="service"><option>还不确定，想先聊聊</option><option>快速诊断</option><option>上线前验收</option><option>真实用户验证</option><option>诊断与修复开发</option></select></label></div><label>产品做什么，给谁用？<textarea name="product" rows="2" maxlength="1600" placeholder="例如：给瑜伽工作室做的课程预约工具，目前已有可运行版本。" required></textarea></label><div class="form-grid"><label>演示入口 <span class="optional">选填</span><input name="demo" type="url" inputmode="url" placeholder="https://" maxlength="500"></label><label>希望什么时候上线？<input name="timeline" placeholder="例如：两周后 / 暂不确定" maxlength="100"></label></div><label>目前最担心什么？<textarea name="concern" rows="2" maxlength="1600" placeholder="例如：担心重复预约，也想知道第一次来的用户能否顺利操作。" required></textarea></label><div class="form-grid"><label>方便联系你的方式<input name="contact" autocomplete="email" placeholder="邮箱或微信号" maxlength="160" required></label><label>预算范围 <span class="optional">选填</span><select name="budget"><option>先确认范围</option><option>1,000 元以内</option><option>1,000–5,000 元</option><option>5,000–10,000 元</option><option>10,000 元以上</option></select></label></div><button class="button button-dark form-submit" type="submit">生成项目简报</button><p class="form-privacy">信息仅在当前页面整理，不会自动发送。请勿填写密码或密钥。</p><div id="brief-result" class="brief-result" hidden><h4>项目简报已整理好</h4><textarea id="brief-output" aria-label="整理后的项目简报" rows="9" readonly></textarea><div class="button-row"><button type="button" id="copy-brief" class="button button-dark">复制简报</button><button type="button" id="download-brief" class="button button-outline">下载简报</button><a id="email-brief" class="button button-outline" hidden>通过邮件发给我们</a></div><p id="brief-status" role="status" aria-live="polite">复制后，可通过你与团队约定的渠道发给我们。</p></div></form></div></section>
+    <section class="contact-section" id="contact" data-page-section><div class="section-shell contact-layout"><div class="contact-copy"><p class="eyebrow">LET’S MAKE IT WORK / 开始合作</p><h2>你的下一步，<br>我们一起整。</h2><p>一段产品介绍、一个演示入口，<br>加上你最想解决的问题，就可以开始。</p><div id="contact-details" class="contact-details"></div><p class="contact-small">先确认是否适合，再讨论具体合作。</p></div><form id="brief-form" class="brief-form"><div class="form-heading"><h3>说说你的项目</h3><span>约 2 分钟</span></div><div class="form-grid"><label>怎么称呼你<input name="name" autocomplete="name" maxlength="80" placeholder="你的称呼 / 团队名称" required></label><label>希望得到什么帮助<select name="service"><option>还不确定，想先聊聊</option><option>快速诊断</option><option>上线前验收</option><option>真实用户验证</option><option>诊断与修复开发</option></select></label></div><label>产品做什么，给谁用？<textarea name="product" rows="2" maxlength="1600" placeholder="例如：给瑜伽工作室做的课程预约工具，目前已有可运行版本。" required></textarea></label><div class="form-grid"><label>演示入口 <span class="optional">选填</span><input name="demo" type="url" inputmode="url" placeholder="https://" maxlength="500"></label><label>希望什么时候上线？<input name="timeline" placeholder="例如：两周后 / 暂不确定" maxlength="100"></label></div><label>目前最担心什么？<textarea name="concern" rows="2" maxlength="1600" placeholder="例如：担心重复预约，也想知道第一次来的用户能否顺利操作。" required></textarea></label><div class="form-grid"><label>方便联系你的方式<input name="contact" autocomplete="email" placeholder="邮箱或微信号" maxlength="160" required></label><label>预算范围 <span class="optional">选填</span><select name="budget"><option>先确认范围</option><option>1,000 元以内</option><option>1,000–5,000 元</option><option>5,000–10,000 元</option><option>10,000 元以上</option></select></label></div><button class="button button-dark form-submit" type="submit">生成项目简报</button><p class="form-privacy">信息仅在当前页面整理，不会自动发送。请勿填写密码或密钥。</p><div id="brief-result" class="brief-result" hidden><h4>项目简报已整理好</h4><textarea id="brief-output" aria-label="整理后的项目简报" rows="9" readonly></textarea><div class="button-row"><button type="button" id="copy-brief" class="button button-dark">复制简报</button><button type="button" id="download-brief" class="button button-outline">下载简报</button><a id="email-brief" class="button button-outline" hidden>通过邮件发给我们</a></div><p id="brief-status" role="status" aria-live="polite">复制后，可通过你与团队约定的渠道发给我们。</p></div></form></div></section>
   </main>
   <footer class="site-footer section-shell"><a class="brand" href="#"><img src="assets/logo.jpg" width="40" height="40" alt="行，整！Logo"><span>行，整！<small>MAKE IT WORK.</small></span></a><p>把想法做出来，把产品整明白。</p><div><span>© <span id="year">2026</span> 行，整！</span><a href="#main">回到顶部</a></div></footer>
   <noscript><div class="noscript-note">你可以直接浏览服务和团队介绍。项目简报整理功能需要启用 JavaScript。</div></noscript>
