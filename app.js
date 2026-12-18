@@ -37,6 +37,7 @@ function updateCurrentSection() {
     if (link.hash === `#${current.id}`) link.setAttribute('aria-current', 'location');
     else link.removeAttribute('aria-current');
   });
+  updateExampleReturn();
 }
 function scheduleSectionUpdate() {
   if (sectionFrame === null) sectionFrame = requestAnimationFrame(updateCurrentSection);
@@ -70,16 +71,74 @@ function revealHashTarget() {
   let target;
   try { target = document.querySelector(location.hash); } catch { return; }
   const group = target?.closest('[data-project-group]');
-  if (group?.hidden) setProjectFilter(group.dataset.projectGroup);
+  if (group?.hidden) {
+    setProjectFilter(group.dataset.projectGroup);
+    requestAnimationFrame(() => target.scrollIntoView({ block:'start', behavior:reducedMotion.matches ? 'auto' : 'smooth' }));
+  }
 }
 window.addEventListener('hashchange', revealHashTarget);
 revealHashTarget();
 
 const form = document.querySelector('#brief-form');
+// Keep examples and the single request form on this page; navigation never copies customer data.
+const serviceExamples = {
+  '还不确定，帮我看看': { title:'不知道选哪个？先看看实例', copy:'网站、预约、PPT……看看能做成什么样。', target:'deliverables', group:'all', symbol:'↗' },
+  '做一个介绍业务的网页': { title:'把业务放到一个好分享的网页里', copy:'客户能看服务、看作品，再留下咨询。', target:'project-website-card', group:'web', image:'website', demo:'website' },
+  '做预约或报名工具': { title:'让客户自己选时间、做预约', copy:'选服务、选时间、看确认，少来回沟通。', target:'project-booking-card', group:'web', image:'booking', demo:'booking' },
+  '做一个资料问答助手': { title:'资料太多？问一句就找到答案', copy:'把店规、说明和常见问题整理成可问答的资料。', target:'project-knowledge-card', group:'tools', image:'knowledge', demo:'knowledge' },
+  '做表格整理或办公工具': { title:'把重复整理表格的事交给工具', copy:'按你的规则整理订单、分类信息、生成汇总。', target:'project-automation-card', group:'tools', image:'automation', demo:'automation' },
+  '把 PPT 做好看、讲清楚': { title:'让 PPT 重点清楚、看着舒服', copy:'看看同一页改前、改后，最后拿到可修改文件。', target:'project-slides-card', group:'content', image:'slides', demo:'slides' },
+  '整理专利技术材料': { title:'把零散研发资料整理成技术说明', copy:'说清问题、做法和真实依据，方便与代理机构沟通。', target:'project-materials-card', group:'content', symbol:'文' },
+  '上线前帮我检查产品': { title:'上线前，先帮你把问题找出来', copy:'认真试一遍关键操作，交给你截图和修改建议。', target:'project-check-card', group:'review', image:'check', demo:'check' },
+  '请用户试用、听听反馈': { title:'找用户试一试，看看哪里卡住', copy:'观察实际使用，把反馈整理成具体的改进建议。', target:'project-users-card', group:'review', symbol:'人' }
+};
+const exampleLink = document.querySelector('#service-example-link');
+const exampleDemo = document.querySelector('#service-demo-button');
+const exampleImage = document.querySelector('#service-example-image');
+const exampleSymbol = document.querySelector('#service-example-symbol');
+const exampleReturn = document.querySelector('#example-return');
+let browsingExample = false;
+function updateServiceExample() {
+  const example = serviceExamples[form.elements.service.value] || serviceExamples['还不确定，帮我看看'];
+  document.querySelector('#service-example-title').textContent = example.title;
+  document.querySelector('#service-example-copy').textContent = example.copy;
+  exampleLink.href = `#${example.target}`;
+  exampleLink.firstChild.textContent = example.group === 'all' ? '看全部 8 个实例 ' : '看这个方向的实例 ';
+  exampleImage.hidden = !example.image;
+  exampleSymbol.hidden = Boolean(example.image);
+  if (example.image) exampleImage.src = `assets/projects/${example.image}.svg`;
+  else exampleSymbol.textContent = example.symbol;
+  exampleDemo.hidden = !example.demo;
+  if (example.demo) exampleDemo.dataset.openDemo = example.demo;
+  else delete exampleDemo.dataset.openDemo;
+}
+function updateExampleReturn() {
+  const bounds = form.getBoundingClientRect();
+  const formInView = bounds.bottom > 96 && bounds.top < window.innerHeight - 40;
+  exampleReturn.hidden = !browsingExample || formInView;
+}
+form.elements.service.addEventListener('input', updateServiceExample);
+form.elements.service.addEventListener('change', updateServiceExample);
+window.addEventListener('pageshow', updateServiceExample);
+document.querySelectorAll('[data-view-example]').forEach(link => link.addEventListener('click', () => {
+  const selected = link === exampleLink ? serviceExamples[form.elements.service.value] : null;
+  setProjectFilter(selected?.group || 'all');
+  browsingExample = true;
+  document.querySelector('#example-return-label').textContent = selected && selected.group !== 'all' ? selected.title : '你填写的内容会保留';
+  scheduleSectionUpdate();
+}));
+document.querySelector('#return-to-request').addEventListener('click', () => { browsingExample = false; updateExampleReturn(); });
+document.querySelector('#dismiss-example-return').addEventListener('click', () => { browsingExample = false; updateExampleReturn(); });
+updateServiceExample();
+document.querySelectorAll('a[href="#brief-form"]').forEach(link => link.addEventListener('click', () => {
+  requestAnimationFrame(() => form.elements.service.focus({preventScroll:true}));
+}));
 document.querySelectorAll('[data-service]').forEach(link => link.addEventListener('click', () => {
   if (sendingRequest) return;
-  form.elements.service.value = link.dataset.service;
-  form.elements.service.dispatchEvent(new Event('input', {bubbles:true}));
+  if (form.elements.service.value !== link.dataset.service) {
+    form.elements.service.value = link.dataset.service;
+    form.elements.service.dispatchEvent(new Event('input', {bubbles:true}));
+  }
 }));
 function makeText(tag, text, className) {
   const element = document.createElement(tag);
