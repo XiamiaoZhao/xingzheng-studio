@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="450" viewBox="0 0 720 450" role="img" aria-labelledby="title desc">
+  <title id="title">发现流程错误并给出修改报告示意</title>
+  <desc id="desc">测试从打开页面到填写信息再到提交订单，发现提交失败，并在报告里标明错误位置、复现步骤和修改建议。</desc>
+  <rect width="720" height="450" rx="24" fill="#F5F3EB"/>
+  <g font-family="PingFang SC,Microsoft YaHei,Arial,sans-serif" fill="#151515">
+    <text x="45" y="64" font-size="25" font-weight="800">替客户，把流程走一遍。</text>
+    <g>
+      <rect x="45" y="100" width="166" height="109" rx="13" fill="#FFFFFF" stroke="#D8D4C9" stroke-width="2"/>
+      <rect x="62" y="116" width="131" height="52" rx="6" fill="#ECE9DF"/>
+      <path d="M73 128h39m-39 11h68m-68 11h52" stroke="#B7B1A4" stroke-width="5" stroke-linecap="round"/>
+      <rect x="159" y="128" width="22" height="27" rx="4" fill="#FFE016"/>
+      <text x="128" y="191" text-anchor="middle" font-size="15" font-weight="700">打开页面</text>
+      <circle cx="197" cy="105" r="15" fill="#151515"/>
+      <path d="m190 105 5 5 8-9" fill="none" stroke="#FFE016" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M225 151h25m-8-8 8 8-8 8" fill="none" stroke="#B0AA9D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="267" y="100" width="166" height="109" rx="13" fill="#FFFFFF" stroke="#D8D4C9" stroke-width="2"/>
+      <rect x="284" y="116" width="132" height="52" rx="6" fill="#ECE9DF"/>
+      <path d="M294 129h31m-31 17h31" stroke="#B7B1A4" stroke-width="4" stroke-linecap="round"/>
+      <rect x="337" y="123" width="68" height="13" rx="3" fill="#FFFFFF"/><rect x="337" y="141" width="68" height="13" rx="3" fill="#FFFFFF"/>
+      <text x="350" y="191" text-anchor="middle" font-size="15" font-weight="700">填写信息</text>
+      <circle cx="419" cy="105" r="15" fill="#151515"/>
+      <path d="m412 105 5 5 8-9" fill="none" stroke="#FFE016" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M448 151h25m-8-8 8 8-8 8" fill="none" stroke="#B0AA9D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="490" y="100" width="183" height="109" rx="13" fill="#FFE016" stroke="#151515" stroke-width="2"/>
+      <rect x="511" y="119" width="140" height="43" rx="7" fill="#151515"/>
+      <text x="581" y="147" text-anchor="middle" font-size="17" font-weight="700" fill="#FFE016">提交失败！</text>
+      <text x="581" y="190" text-anchor="middle" font-size="15" font-weight="700">卡在这里了</text>
+      <circle cx="660" cy="105" r="15" fill="#151515"/>
+      <path d="m654 99 12 12m0-12-12 12" stroke="#FFE016" stroke-width="2.5" stroke-linecap="round"/>
+    </g>
+    <path d="M584 209v24c0 10-8 18-18 18h-35" fill="none" stroke="#151515" stroke-width="3" stroke-dasharray="5 6" stroke-linecap="round"/>
+    <rect x="214" y="239" width="423" height="157" rx="14" fill="#FFFFFF" stroke="#151515" stroke-width="2"/>
+    <path d="M214 253a14 14 0 0 1 14-14h395a14 14 0 0 1 14 14v29H214Z" fill="#151515"/>
+    <circle cx="236" cy="261" r="5" fill="#FFE016"/>
+    <text x="251" y="267" font-size="16" font-weight="700" fill="#FFFFFF">问题报告</text>
+    <rect x="234" y="300" width="66" height="27" rx="6" fill="#FFE016"/>
+    <text x="267" y="318" text-anchor="middle" font-size="12" font-weight="700">先修这个</text>
+    <text x="313" y="319" font-size="18" font-weight="800">订单提交后没有成功</text>
+    <text x="234" y="348" font-size="14" fill="#6B665B">怎么遇到：选好服务 → 填写信息 → 点提交</text>
+    <text x="234" y="374" font-size="14" fill="#6B665B">建议修改：显示错误原因，并允许重新提交</text>
+    <circle cx="124" cy="295" r="44" fill="#FFE016"/>
+    <circle cx="119" cy="289" r="21" fill="none" stroke="#151515" stroke-width="6"/>
+    <path d="m135 306 19 19" stroke="#151515" stroke-width="8" stroke-linecap="round"/>
+    <text x="124" y="370" text-anchor="middle" font-size="15" font-weight="700">找问题 · 给建议</text>
+    <text x="31" y="426" font-size="12" fill="#848178">测试与报告示意</text>
+  </g>
+</svg>

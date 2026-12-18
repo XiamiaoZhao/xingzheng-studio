@@ -38,5 +38,5 @@ for name, page in pages.items():
         assert (ROOT / target).is_file(), f"{name}: missing file {ref}"
         if url.fragment and target in pages:
             assert unquote(url.fragment) in pages[target].ids, f"{name}: missing anchor {ref}"
-assert len(list((ROOT / 'assets').iterdir())) == 8
+assert len(list((ROOT / 'assets').glob('*.*'))) == 8
 print(f'PASS: {len(pages)} pages, all local references and anchors resolve; images have alternative text.')

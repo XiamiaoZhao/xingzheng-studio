@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="450" viewBox="0 0 720 450" role="img" aria-labelledby="title desc">
+  <title id="title">零散订单自动整理成表格示意</title>
+  <desc id="desc">聊天、邮件和表单里的零散订单被整理为一张包含客户、事项和进度的清晰表格。</desc>
+  <rect width="720" height="450" rx="24" fill="#F5F3EB"/>
+  <g font-family="PingFang SC,Microsoft YaHei,Arial,sans-serif" fill="#151515">
+    <text x="51" y="65" font-size="23" font-weight="800">消息到处都是</text>
+    <rect x="42" y="101" width="217" height="86" rx="12" fill="#FFFFFF" stroke="#D7D3C8" stroke-width="2" transform="rotate(-6 150 144)"/>
+    <g transform="rotate(-6 150 144)">
+      <circle cx="68" cy="128" r="10" fill="#FFE016"/>
+      <text x="87" y="134" font-size="15" font-weight="700">客户 A</text>
+      <text x="62" y="163" font-size="15" fill="#6E6A61">想预约周六的体验课…</text>
+    </g>
+    <rect x="65" y="202" width="217" height="86" rx="12" fill="#151515" transform="rotate(5 174 245)"/>
+    <g transform="rotate(5 174 245)">
+      <path d="M85 220h21v15H85Zm0 0 10.5 8 10.5-8" fill="none" stroke="#FFE016" stroke-width="2" stroke-linejoin="round"/>
+      <text x="118" y="235" font-size="15" font-weight="700" fill="#FFFFFF">新订单邮件</text>
+      <text x="86" y="263" font-size="15" fill="#D4D1C8">客户 B：需要做一份 PPT</text>
+    </g>
+    <rect x="42" y="306" width="217" height="71" rx="12" fill="#FFFFFF" stroke="#D7D3C8" stroke-width="2" transform="rotate(-3 150 341)"/>
+    <g transform="rotate(-3 150 341)">
+      <rect x="62" y="325" width="17" height="20" rx="2" fill="#E3DFD3"/>
+      <path d="M66 331h9m-9 5h9m-9 5h6" stroke="#8D887D" stroke-width="1.5"/>
+      <text x="92" y="341" font-size="15" font-weight="700">表单：客户 C 的需求</text>
+    </g>
+    <circle cx="319" cy="229" r="28" fill="#FFE016"/>
+    <path d="M306 229h25m-8-8 8 8-8 8" fill="none" stroke="#151515" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="385" y="65" font-size="23" font-weight="800">一张表，理清楚</text>
+    <rect x="376" y="101" width="305" height="276" rx="14" fill="#FFFFFF" stroke="#151515" stroke-width="2"/>
+    <path d="M376 115a14 14 0 0 1 14-14h277a14 14 0 0 1 14 14v41H376Z" fill="#FFE016"/>
+    <text x="395" y="135" font-size="18" font-weight="800">订单总览</text>
+    <circle cx="654" cy="129" r="5" fill="#151515"/>
+    <rect x="377" y="157" width="303" height="36" fill="#F1EFE7"/>
+    <text x="395" y="180" font-size="13" fill="#716D63">客户</text><text x="455" y="180" font-size="13" fill="#716D63">事项</text><text x="606" y="180" font-size="13" fill="#716D63">进度</text>
+    <path d="M377 245h303m-303 52h303m-303 52h303" stroke="#E7E3D8"/>
+    <g font-size="14"><text x="395" y="224" font-weight="700">A</text><text x="455" y="224">周六体验课</text><text x="395" y="276" font-weight="700">B</text><text x="455" y="276">PPT 制作</text><text x="395" y="328" font-weight="700">C</text><text x="455" y="328">网站咨询</text></g>
+    <rect x="595" y="205" width="66" height="27" rx="6" fill="#EDF2EC"/><text x="628" y="224" text-anchor="middle" font-size="12" font-weight="700" fill="#477052">已确认</text>
+    <rect x="595" y="257" width="66" height="27" rx="6" fill="#FFF5C2"/><text x="628" y="276" text-anchor="middle" font-size="12" font-weight="700">待沟通</text>
+    <rect x="595" y="309" width="66" height="27" rx="6" fill="#FFF5C2"/><text x="628" y="328" text-anchor="middle" font-size="12" font-weight="700">待沟通</text>
+    <text x="31" y="426" font-size="12" fill="#848178">整理流程示意</text>
+  </g>
+</svg>

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="450" viewBox="0 0 720 450" role="img" aria-labelledby="title desc">
+  <title id="title">手机预约日期时段和确认结果示意</title>
+  <desc id="desc">客户在手机上选择日期和时间，点击预约后立即看到预约成功的确认页。</desc>
+  <rect width="720" height="450" rx="24" fill="#F5F3EB"/>
+  <circle cx="359" cy="224" r="168" fill="#ECEAE1"/>
+  <g font-family="PingFang SC,Microsoft YaHei,Arial,sans-serif" fill="#151515">
+    <rect x="105" y="39" width="207" height="371" rx="30" fill="#151515"/>
+    <rect x="115" y="49" width="187" height="351" rx="22" fill="#FFFFFF"/>
+    <rect x="181" y="57" width="54" height="8" rx="4" fill="#151515"/>
+    <text x="135" y="98" font-size="21" font-weight="800">选个时间</text>
+    <text x="135" y="124" font-size="13" fill="#77746D">到店体验 · 约 30 分钟</text>
+    <text x="135" y="162" font-size="15" font-weight="700">12 月</text>
+    <text x="272" y="162" text-anchor="end" font-size="16">‹  ›</text>
+    <text x="141" y="190" font-size="11" fill="#8B887F">一</text><text x="164" y="190" font-size="11" fill="#8B887F">二</text><text x="187" y="190" font-size="11" fill="#8B887F">三</text><text x="210" y="190" font-size="11" fill="#8B887F">四</text><text x="233" y="190" font-size="11" fill="#8B887F">五</text><text x="256" y="190" font-size="11" fill="#8B887F">六</text><text x="279" y="190" font-size="11" fill="#8B887F">日</text>
+    <g font-size="12" text-anchor="middle">
+      <text x="146" y="217" fill="#A5A298">14</text><text x="169" y="217" fill="#A5A298">15</text><text x="192" y="217" fill="#A5A298">16</text><text x="215" y="217" fill="#A5A298">17</text><text x="238" y="217">18</text>
+      <rect x="250" y="200" width="23" height="25" rx="7" fill="#FFE016"/>
+      <text x="261.5" y="217" font-weight="800">19</text><text x="284" y="217">20</text>
+      <text x="146" y="246">21</text><text x="169" y="246">22</text><text x="192" y="246">23</text><text x="215" y="246">24</text><text x="238" y="246">25</text><text x="261.5" y="246">26</text><text x="284" y="246">27</text>
+    </g>
+    <rect x="133" y="270" width="69" height="31" rx="7" fill="#F0EEE7"/>
+    <text x="167.5" y="290" text-anchor="middle" font-size="13">10:00</text>
+    <rect x="212" y="270" width="69" height="31" rx="7" fill="#FFE016" stroke="#151515" stroke-width="1.5"/>
+    <text x="246.5" y="290" text-anchor="middle" font-size="13" font-weight="800">14:00</text>
+    <rect x="133" y="329" width="150" height="42" rx="9" fill="#151515"/>
+    <text x="208" y="356" text-anchor="middle" font-size="16" font-weight="700" fill="#FFE016">确认预约</text>
+    <path d="M340 224h40m-11-11 11 11-11 11" fill="none" stroke="#151515" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="410" y="39" width="207" height="371" rx="30" fill="#151515"/>
+    <rect x="420" y="49" width="187" height="351" rx="22" fill="#FFFFFF"/>
+    <rect x="486" y="57" width="54" height="8" rx="4" fill="#151515"/>
+    <circle cx="514" cy="155" r="40" fill="#FFE016"/>
+    <path d="m494 155 14 14 26-28" fill="none" stroke="#151515" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="514" y="227" text-anchor="middle" font-size="25" font-weight="800">预约成功</text>
+    <rect x="438" y="248" width="151" height="64" rx="10" fill="#F0EEE7"/>
+    <text x="514" y="274" text-anchor="middle" font-size="15" font-weight="700">12 月 19 日 · 14:00</text>
+    <text x="514" y="297" text-anchor="middle" font-size="12" fill="#77746D">到店后出示本页面即可</text>
+    <rect x="438" y="329" width="151" height="42" rx="9" fill="#FFE016"/>
+    <text x="514" y="356" text-anchor="middle" font-size="16" font-weight="700">查看预约</text>
+    <text x="31" y="426" font-size="12" fill="#848178">流程示意</text>
+  </g>
+</svg>

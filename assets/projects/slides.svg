@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="450" viewBox="0 0 720 450" role="img" aria-labelledby="title desc">
+  <title id="title">同一份产品介绍 PPT 改版前后示意</title>
+  <desc id="desc">改版前的幻灯片文字拥挤，改版后用醒目标题和三个分区展示同样的产品、用途、合作信息。</desc>
+  <rect width="720" height="450" rx="24" fill="#F5F3EB"/>
+  <g font-family="PingFang SC,Microsoft YaHei,Arial,sans-serif" fill="#151515">
+    <rect x="39" y="62" width="81" height="30" rx="15" fill="#E3E0D6"/>
+    <text x="79.5" y="82" text-anchor="middle" font-size="14" font-weight="700" fill="#777267">改版前</text>
+    <rect x="389" y="62" width="81" height="30" rx="15" fill="#FFE016"/>
+    <text x="429.5" y="82" text-anchor="middle" font-size="14" font-weight="800">改版后</text>
+    <rect x="33" y="114" width="296" height="235" rx="10" fill="#FFFFFF" stroke="#D5D1C7" stroke-width="2"/>
+    <rect x="44" y="125" width="274" height="213" fill="#EFF0F0"/>
+    <path d="M44 125h274v27H44Z" fill="#B9BEC1"/>
+    <text x="181" y="144" text-anchor="middle" font-size="14" font-weight="700" fill="#4C5357">新产品介绍</text>
+    <text x="57" y="173" font-size="11" font-weight="700" fill="#687077">关于产品</text>
+    <path d="M57 184h165m-165 8h150m-150 8h162m-162 8h140" stroke="#B5BABD" stroke-width="4"/>
+    <rect x="233" y="165" width="72" height="51" fill="#D2D8DA"/>
+    <path d="M244 204l16-20 13 12 11-8 11 16Z" fill="#AFB7BC"/>
+    <text x="57" y="232" font-size="11" font-weight="700" fill="#687077">适合谁用</text>
+    <path d="M57 243h247m-247 8h232m-232 8h244m-244 8h207" stroke="#B5BABD" stroke-width="4"/>
+    <text x="57" y="290" font-size="11" font-weight="700" fill="#687077">如何合作</text>
+    <path d="M57 301h108m-108 8h100m-100 8h104m24-16h119m-119 8h109m-109 8h117" stroke="#B5BABD" stroke-width="4"/>
+    <path d="M344 229h27m-8-8 8 8-8 8" fill="none" stroke="#151515" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="387" y="114" width="300" height="235" rx="10" fill="#151515"/>
+    <rect x="407" y="138" width="30" height="7" rx="3.5" fill="#FFE016"/>
+    <text x="407" y="184" font-size="29" font-weight="800" fill="#FFFFFF">新产品介绍</text>
+    <text x="408" y="209" font-size="12" fill="#BDBAB0">讲清产品，方便客户作决定。</text>
+    <rect x="406" y="235" width="82" height="89" rx="7" fill="#FFE016"/>
+    <rect x="496" y="235" width="82" height="89" rx="7" fill="#FFFFFF"/>
+    <rect x="586" y="235" width="82" height="89" rx="7" fill="#FFFFFF"/>
+    <text x="418" y="261" font-size="13" font-weight="800">01</text><text x="508" y="261" font-size="13" font-weight="800">02</text><text x="598" y="261" font-size="13" font-weight="800">03</text>
+    <text x="418" y="291" font-size="13" font-weight="700">关于产品</text><text x="508" y="291" font-size="13" font-weight="700">适合谁用</text><text x="598" y="291" font-size="13" font-weight="700">如何合作</text>
+    <path d="M418 307h49m41 0h49m41 0h49" stroke="#151515" stroke-opacity=".25" stroke-width="4" stroke-linecap="round"/>
+    <text x="181" y="383" text-anchor="middle" font-size="16" fill="#858076">文字挤在一起</text>
+    <text x="537" y="383" text-anchor="middle" font-size="16" font-weight="700">重点一眼看见</text>
+    <text x="31" y="426" font-size="12" fill="#848178">同内容排版对比示意</text>
+  </g>
+</svg>

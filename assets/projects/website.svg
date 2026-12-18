@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="450" viewBox="0 0 720 450" role="img" aria-labelledby="title desc">
+  <title id="title">电脑和手机上的门店主页示意</title>
+  <desc id="desc">同一家门店的介绍、服务和预约按钮同时显示在电脑与手机上。</desc>
+  <defs>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#DEDCD4"/></pattern>
+  </defs>
+  <rect width="720" height="450" rx="24" fill="#F5F3EB"/>
+  <rect width="720" height="450" rx="24" fill="url(#dots)"/>
+  <g font-family="PingFang SC,Microsoft YaHei,Arial,sans-serif">
+    <rect x="43" y="67" width="500" height="297" rx="18" fill="#151515"/>
+    <rect x="55" y="79" width="476" height="272" rx="9" fill="#FFFFFF"/>
+    <path d="M55 88a9 9 0 0 1 9-9h458a9 9 0 0 1 9 9v23H55Z" fill="#ECEAE4"/>
+    <circle cx="72" cy="95" r="3" fill="#9D9B95"/><circle cx="83" cy="95" r="3" fill="#B9B7B1"/><circle cx="94" cy="95" r="3" fill="#D0CEC7"/>
+    <rect x="188" y="89" width="213" height="12" rx="6" fill="#FFFFFF"/>
+    <rect x="75" y="131" width="21" height="21" rx="6" fill="#FFE016"/>
+    <text x="105" y="147" font-size="15" font-weight="700" fill="#151515">你的门店</text>
+    <path d="M374 140h27m15 0h27m15 0h27" stroke="#B7B5AF" stroke-width="5" stroke-linecap="round"/>
+    <text x="77" y="198" font-size="32" font-weight="800" fill="#151515">让客人，一眼找到你。</text>
+    <text x="78" y="225" font-size="14" fill="#76746D">门店介绍 / 服务展示 / 在线预约</text>
+    <rect x="77" y="246" width="112" height="37" rx="8" fill="#FFE016"/>
+    <text x="133" y="270" text-anchor="middle" font-size="15" font-weight="700" fill="#151515">立即预约 ↗</text>
+    <g transform="translate(328 239)">
+      <rect width="174" height="88" rx="10" fill="#EAE8E0"/>
+      <path d="M31 35h112v37H31Z" fill="#FFFFFF"/>
+      <path d="M25 34l15-22h95l15 22Z" fill="#151515"/>
+      <path d="M41 14l-4 20m24-20-2 20m25-20v20m24-20 2 20m21-20 5 20" stroke="#FFE016" stroke-width="12"/>
+      <rect x="42" y="47" width="31" height="25" fill="#DAD8D0"/>
+      <rect x="88" y="45" width="43" height="16" rx="2" fill="#FFE016"/>
+    </g>
+    <path d="M264 364h57l7 28h-71Z" fill="#151515"/>
+    <path d="M236 395h113" stroke="#151515" stroke-width="9" stroke-linecap="round"/>
+    <rect x="509" y="119" width="166" height="289" rx="27" fill="#151515"/>
+    <rect x="518" y="129" width="148" height="269" rx="20" fill="#FFFFFF"/>
+    <path d="M565 130h54v8a8 8 0 0 1-8 8h-38a8 8 0 0 1-8-8Z" fill="#151515"/>
+    <rect x="532" y="162" width="23" height="23" rx="6" fill="#FFE016"/>
+    <path d="M638 169h13m-13 6h13" stroke="#151515" stroke-width="2" stroke-linecap="round"/>
+    <text x="532" y="220" font-size="24" font-weight="800" fill="#151515">你好，</text>
+    <text x="532" y="248" font-size="24" font-weight="800" fill="#151515">来店坐坐。</text>
+    <rect x="532" y="267" width="120" height="54" rx="8" fill="#ECEAE4"/>
+    <path d="M547 282h88m-88 10h65m-65 10h77" stroke="#B6B3A9" stroke-width="4" stroke-linecap="round"/>
+    <rect x="532" y="337" width="120" height="37" rx="8" fill="#FFE016"/>
+    <text x="592" y="361" text-anchor="middle" font-size="15" font-weight="700" fill="#151515">立即预约 ↗</text>
+    <rect x="570" y="385" width="44" height="4" rx="2" fill="#151515"/>
+    <text x="44" y="424" font-size="12" fill="#848178">界面示意</text>
+  </g>
+</svg>
