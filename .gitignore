@@ -6,3 +6,13 @@ node_modules/
 tmp/
 test-results/
 *.log
+__pycache__/
+*.pyc
+*.sqlite
+*.sqlite3
+*.sqlite3-*
+*.db
+*.db-*
+rate-secret
+requests-export*.csv
+private-exports/

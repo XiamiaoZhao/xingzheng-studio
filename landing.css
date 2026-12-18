@@ -289,3 +289,17 @@
 }
 
 .project-time { font-size:11px; color:#7a846f; margin:-6px 0 16px; }
+
+/* Real request submission and server receipt. */
+.request-honeypot { position:absolute; left:-10000px; top:auto; width:1px; height:1px; overflow:hidden; }
+.request-status { font-size:12px; line-height:1.85; padding:12px 14px; border:1px solid #d7decd; border-radius:5px; background:#f2f5ea; margin:15px 0 0; color:#47563a; }
+.request-status[data-kind="error"] { border-color:#e4c8b6; background:#fff4eb; color:#81461e; }
+.request-status[data-kind="success"] { border-color:#bed0b0; background:#edf6e6; color:#355521; }
+.plain-page .form-submit:disabled { opacity:.65; cursor:default; transform:none; }
+.plain-page .brief-form [disabled]:not(button) { opacity:.7; }
+.request-receipt { display:flex; align-items:flex-start; gap:13px; }
+.receipt-check { display:flex; align-items:center; justify-content:center; background:var(--yellow); color:#111; border:1px solid #bda600; border-radius:50%; width:31px; height:31px; flex-shrink:0; font-size:19px; }
+.request-receipt h4 { font-size:18px; line-height:1.5; }
+.request-receipt p { font-size:11px; color:#5a674d; line-height:1.9; margin-top:7px; }
+#request-number { font-family:var(--mono); font-size:12px; overflow-wrap:anywhere; }
+.receipt-help { font-size:12px; line-height:1.9; color:#657459; margin:17px 0; }

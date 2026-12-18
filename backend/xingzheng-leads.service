@@ -1,0 +1,30 @@
+[Unit]
+Description=Xingzheng website request collection
+After=network.target docker.service
+
+[Service]
+Type=simple
+User=xingzheng-leads
+Group=xingzheng-leads
+WorkingDirectory=/opt/xingzheng-leads
+EnvironmentFile=/etc/xingzheng-leads.env
+ExecStart=/usr/bin/python3 /opt/xingzheng-leads/server.py
+StateDirectory=xingzheng-leads
+StateDirectoryMode=0700
+UMask=0077
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
+MemoryMax=192M
+TasksMax=48
+
+[Install]
+WantedBy=multi-user.target

@@ -77,7 +77,9 @@ revealHashTarget();
 
 const form = document.querySelector('#brief-form');
 document.querySelectorAll('[data-service]').forEach(link => link.addEventListener('click', () => {
+  if (sendingRequest) return;
   form.elements.service.value = link.dataset.service;
+  form.elements.service.dispatchEvent(new Event('input', {bubbles:true}));
 }));
 function makeText(tag, text, className) {
   const element = document.createElement(tag);
@@ -92,48 +94,136 @@ if (CONTACT.email) {
   contactDetails.append(link);
 }
 if (CONTACT.wechat) contactDetails.append(makeText('p', `微信：${CONTACT.wechat}`));
-form.addEventListener('submit', event => {
+const sendButton = document.querySelector('#send-request');
+const requestStatus = document.querySelector('#request-status');
+sendButton.disabled = false;
+let sendingRequest = false;
+let pendingRequest = null;
+let requestSent = false;
+
+function newRequestId() {
+  // getRandomValues also works on the current HTTP site.
+  const bytes = new Uint8Array(16);
+  window.crypto.getRandomValues(bytes);
+  bytes[6] = (bytes[6] & 0x0f) | 0x40;
+  bytes[8] = (bytes[8] & 0x3f) | 0x80;
+  const hex = [...bytes].map(byte => byte.toString(16).padStart(2, '0')).join('');
+  return `${hex.slice(0,8)}-${hex.slice(8,12)}-${hex.slice(12,16)}-${hex.slice(16,20)}-${hex.slice(20)}`;
+}
+function showRequestStatus(message, kind = 'info') {
+  requestStatus.hidden = false;
+  requestStatus.textContent = message;
+  requestStatus.dataset.kind = kind;
+}
+function requestErrorMessage(response, data) {
+  if (response.status === 429) return '这会儿提交较多，请稍后再试。你填写的内容还在。';
+  if (response.status === 413) return '内容有些长，请精简后再发送。';
+  if (response.status === 403) return '请从行整官网打开页面后再发送需求。';
+  if (response.status === 409) return '这次提交状态需要刷新，请重新点击发送。';
+  if (response.status === 400 && typeof data.message === 'string') return data.message;
+  return '暂时没有收到确认。内容已保留，请稍后重试，相同内容不会重复保存。';
+}
+form.addEventListener('submit', async event => {
   event.preventDefault();
-  if (!form.reportValidity()) return;
-  const data = new FormData(form);
-  const value = key => String(data.get(key) || '').trim();
-  const field = ['name', 'product', 'contact'].find(key => !value(key));
-  if (field) {
-    form.elements[field].setCustomValidity('请写一点具体内容。');
-    form.elements[field].reportValidity();
+  if (sendingRequest || requestSent || !form.reportValidity()) return;
+  const formData = new FormData(form);
+  const value = key => String(formData.get(key) || '').trim();
+  const missing = ['name', 'product', 'contact'].find(key => !value(key));
+  if (missing) {
+    form.elements[missing].setCustomValidity('请写一点具体内容。');
+    form.elements[missing].reportValidity();
     return;
   }
-  const brief = ['行，整！｜我想做这个', '', `称呼 / 团队：${value('name')}`, `想做的事：${value('service')}`, `我的需求：${value('product')}`, `希望用上时间：${value('timeline') || '先聊聊再定'}`, `预算：${value('budget')}`, `参考链接：${value('demo') || '暂未提供'}`, `联系我：${value('contact')}`, '', '想先看看怎么做、多久能好、总共多少钱。'].join('\n');
-  document.querySelector('#brief-output').value = brief;
-  document.querySelector('#brief-result').hidden = false;
-  document.querySelector('#brief-status').textContent = '需求已整理，请核对后通过你与团队约定的渠道发送。';
-  if (CONTACT.email) {
-    const emailLink = document.querySelector('#email-brief');
-    emailLink.href = `mailto:${CONTACT.email}?subject=${encodeURIComponent(`项目咨询｜${value('name')}`)}&body=${encodeURIComponent(brief)}`;
-    emailLink.hidden = false;
+  const values = Object.fromEntries(['service', 'product', 'name', 'contact', 'timeline', 'budget', 'demo', 'website'].map(key => [key, value(key)]));
+  const fingerprint = JSON.stringify(values);
+  if (!pendingRequest || pendingRequest.fingerprint !== fingerprint) {
+    pendingRequest = { id:newRequestId(), fingerprint };
   }
-  document.querySelector('#brief-result').scrollIntoView({ behavior: reducedMotion.matches ? 'auto' : 'smooth', block:'nearest' });
+  const payload = { request_id:pendingRequest.id, ...values };
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 15000);
+  sendingRequest = true;
+  sendButton.disabled = true;
+  sendButton.textContent = '正在发送…';
+  form.setAttribute('aria-busy', 'true');
+  // Freeze just the submitted controls while keeping their values in place.
+  const controls = [...form.querySelectorAll('input, select, textarea:not([readonly])')];
+  controls.forEach(control => { control.disabled = true; });
+  document.querySelector('#brief-result').hidden = true;
+  showRequestStatus('正在把需求发给我们，请稍等。');
+  try {
+    const response = await fetch('/api/requests', {
+      method:'POST',
+      headers:{'Content-Type':'application/json', 'Accept':'application/json'},
+      credentials:'omit',
+      cache:'no-store',
+      body:JSON.stringify(payload),
+      signal:controller.signal
+    });
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok || data.ok !== true) {
+      if (response.status === 409) pendingRequest = null;
+      throw new Error(requestErrorMessage(response, data));
+    }
+    if (data.request_id !== payload.request_id || !data.created_at || Number.isNaN(Date.parse(data.created_at))) {
+      throw new Error('暂时没有收到完整确认。内容已保留，请重试。');
+    }
+    requestSent = true;
+    const reference = data.receipt_code || data.request_id;
+    const localTime = new Date(data.created_at).toLocaleString('zh-CN', { hour12:false });
+    document.querySelector('#request-number').textContent = reference;
+    document.querySelector('#request-time').textContent = `接收时间：${localTime}`;
+    const brief = ['行，整！｜已提交的需求', `需求编号：${reference}`, `接收时间：${localTime}`, '', `称呼 / 团队：${values.name}`, `想做的事：${values.service}`, `我的需求：${values.product}`, `希望用上时间：${values.timeline || '先聊聊再定'}`, `预算：${values.budget}`, `参考链接：${values.demo || '暂未提供'}`, `联系我：${values.contact}`].join('\n');
+    document.querySelector('#brief-output').value = brief;
+    document.querySelector('#brief-result').hidden = false;
+    document.querySelector('#brief-status').textContent = '这份副本仅供你保存，不需要重复发送。';
+    showRequestStatus('发送成功，需求已保存。', 'success');
+    sendButton.textContent = '已发送 ✓';
+    document.querySelector('#brief-result').scrollIntoView({ behavior:reducedMotion.matches ? 'auto' : 'smooth', block:'nearest' });
+  } catch (error) {
+    const message = error.name === 'AbortError' || error instanceof TypeError
+      ? '暂时没有收到确认。填写内容已保留，请重试，相同内容不会重复保存。'
+      : error.message;
+    showRequestStatus(message || '发送未完成，请稍后重试。', 'error');
+    sendButton.textContent = '重新发送需求';
+  } finally {
+    clearTimeout(timeout);
+    sendingRequest = false;
+    form.setAttribute('aria-busy', 'false');
+    controls.forEach(control => { control.disabled = false; });
+    sendButton.disabled = requestSent;
+  }
 });
-form.addEventListener('input', event => { if (event.target.setCustomValidity) event.target.setCustomValidity(''); });
+form.addEventListener('input', event => {
+  if (event.target.setCustomValidity) event.target.setCustomValidity('');
+  if (requestSent) {
+    requestSent = false;
+    pendingRequest = null;
+    document.querySelector('#brief-result').hidden = true;
+    showRequestStatus('内容已更改，可以发送一份新需求。');
+    sendButton.disabled = false;
+    sendButton.textContent = '发送新的需求';
+  }
+});
 document.querySelector('#copy-brief').addEventListener('click', async () => {
   const output = document.querySelector('#brief-output');
   const status = document.querySelector('#brief-status');
   try {
     if (!navigator.clipboard || !window.isSecureContext) throw new Error('Clipboard unavailable');
     await navigator.clipboard.writeText(output.value);
-    status.textContent = '需求已复制，核对后发给团队即可。';
+    status.textContent = '需求副本已复制，留存即可。';
   } catch {
     output.focus(); output.select();
-    status.textContent = '已选中需求内容，请手动复制，或点击“下载需求”。';
+    status.textContent = '已选中副本，请手动复制，或点击“下载副本”。';
   }
 });
 document.querySelector('#download-brief').addEventListener('click', () => {
   const blob = new Blob(['\uFEFF', document.querySelector('#brief-output').value], {type:'text/plain;charset=utf-8'});
   const url = URL.createObjectURL(blob);
   const link = document.createElement('a');
-  link.href = url; link.download = '行整-我的需求.txt';
+  link.href = url; link.download = '行整-需求回执.txt';
   document.body.append(link); link.click(); link.remove();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
-  document.querySelector('#brief-status').textContent = '需求已准备下载。请核对内容后发给团队。';
+  document.querySelector('#brief-status').textContent = '需求副本已准备下载，请保存回执编号。';
 });
 document.querySelector('#year').textContent = new Date().getFullYear();
